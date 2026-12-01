@@ -1,6 +1,6 @@
 import Foundation
 import Testing
-@testable import QasimhaCheckout
+@testable import QasimhaSdk
 
 private func p(_ x: Double, _ y: Double) -> SVGPath.Point { SVGPath.Point(x: x, y: y) }
 

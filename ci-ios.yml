@@ -12,8 +12,8 @@ jobs:
         run: sudo xcode-select -s /Applications/Xcode_16.2.app
       - run: swift --version
       - name: Build the library for iOS
-        run: xcodebuild -scheme QasimhaCheckout -destination 'generic/platform=iOS' build CODE_SIGNING_ALLOWED=NO
+        run: xcodebuild -scheme QasimhaSdk -destination 'generic/platform=iOS' build CODE_SIGNING_ALLOWED=NO
       - name: Test the core on the macOS host
         run: swift test
       - name: Lint the podspec
-        run: pod lib lint QasimhaCheckout.podspec --allow-warnings
+        run: pod lib lint QasimhaSdk.podspec --allow-warnings

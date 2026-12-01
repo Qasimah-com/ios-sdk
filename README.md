@@ -1,4 +1,4 @@
-# QasimhaCheckout for iOS
+# QasimhaSdk for iOS
 
 New to Qasimha? Start with [Getting started](../../docs/getting-started.md).
 
@@ -38,7 +38,7 @@ configurations per environment.
 
 Version 0.1.0 is not yet published to CocoaPods or as a Swift package release. Add it from the
 integrations repository that Qasimha shared with you; the package is in `mobile/ios` (it contains
-both `Package.swift` and `QasimhaCheckout.podspec`). See
+both `Package.swift` and `QasimhaSdk.podspec`). See
 [Installation](../../docs/installation.md) for every package.
 
 Swift Package Manager resolves a git URL only when `Package.swift` is at the repository root, so
@@ -47,7 +47,7 @@ use a local copy of the repository with either method below.
 ### Swift Package Manager (local package)
 
 In Xcode: File ▸ Add Package Dependencies… ▸ Add Local…, choose the `mobile/ios` folder of your
-copy of the repository, and add the `QasimhaCheckout` library to your app target.
+copy of the repository, and add the `QasimhaSdk` library to your app target.
 
 In a `Package.swift` of your own, the path is relative to that file and the package name is the
 folder name, `ios`:
@@ -57,7 +57,7 @@ dependencies: [
     .package(path: "../integrations-repository/mobile/ios"),
 ],
 targets: [
-    .target(name: "MyApp", dependencies: [.product(name: "QasimhaCheckout", package: "ios")]),
+    .target(name: "MyApp", dependencies: [.product(name: "QasimhaSdk", package: "ios")]),
 ]
 ```
 
@@ -66,7 +66,7 @@ targets: [
 In your `Podfile`, with the path relative to the `Podfile`:
 
 ```ruby
-pod 'QasimhaCheckout', :path => '../integrations-repository/mobile/ios'
+pod 'QasimhaSdk', :path => '../integrations-repository/mobile/ios'
 ```
 
 Then run `pod install`.
@@ -74,7 +74,7 @@ Then run `pod install`.
 ### Once published
 
 ```ruby
-pod 'QasimhaCheckout', '~> 0.1'
+pod 'QasimhaSdk', '~> 0.1'
 ```
 
 or File ▸ Add Package Dependencies… with the release package URL.
@@ -140,7 +140,7 @@ showing "paid".
 ## Quick start
 
 ```swift
-import QasimhaCheckout
+import QasimhaSdk
 
 // 1. Your server: create the session with a server SDK and return paymentUrl + orderId to the app.
 // 2. The app presents it.
@@ -415,10 +415,10 @@ not open a public issue.
 ```
 swift build      # macOS host: the platform-independent core
 swift test       # ReturnURL matching, options validation, money formatting, copy, SVG path parser, plans decoding
-xcodebuild -scheme QasimhaCheckout -destination 'generic/platform=iOS' build   # the iOS UI layer
+xcodebuild -scheme QasimhaSdk -destination 'generic/platform=iOS' build   # the iOS UI layer
 ```
 
-The UI layer (`Sources/QasimhaCheckout/UIKit/`) is guarded by `#if canImport(UIKit)` so the
+The UI layer (`Sources/QasimhaSdk/UIKit/`) is guarded by `#if canImport(UIKit)` so the
 package resolves and tests on a macOS host; it needs the iOS SDK to build. `ci-ios.yml` is a
 GitHub Actions job for `macos-14` that builds the library for iOS with Xcode 16, runs `swift test`
 and lints the podspec; copy it under `.github/workflows/` to enable it.

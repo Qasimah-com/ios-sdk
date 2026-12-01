@@ -13,7 +13,7 @@ let package = Package(
             resources: [.copy("PrivacyInfo.xcprivacy")]
         ),
         .testTarget(
-            name: "QasimhaCheckoutTests",
+            name: "QasimhaSdkTests",
             dependencies: ["QasimhaCheckout"]
         ),
     ]

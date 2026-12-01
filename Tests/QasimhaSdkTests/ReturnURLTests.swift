@@ -1,6 +1,6 @@
 import Foundation
 import Testing
-@testable import QasimhaCheckout
+@testable import QasimhaSdk
 
 private let sharedReturn = MerchantURL(
     success: URL(string: "https://shop.example/qasimha/return?order=1001")!,

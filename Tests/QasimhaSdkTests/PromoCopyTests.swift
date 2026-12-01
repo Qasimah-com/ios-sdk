@@ -1,6 +1,6 @@
 import Foundation
 import Testing
-@testable import QasimhaCheckout
+@testable import QasimhaSdk
 
 private func plan(_ instalments: Int, frequency: String = "monthly", amount: Double = 300, sharia: Bool = true) -> PromoPlan {
     PromoPlan(instalments: instalments, frequency: frequency, instalmentAmount: amount, firstInstalmentAmount: amount,

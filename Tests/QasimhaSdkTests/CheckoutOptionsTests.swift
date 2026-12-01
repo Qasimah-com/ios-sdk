@@ -1,6 +1,6 @@
 import Foundation
 import Testing
-@testable import QasimhaCheckout
+@testable import QasimhaSdk
 
 private func options(payment: String = "https://pay.example/pay/abc",
                      success: String = "https://shop.example/qasimha/return",

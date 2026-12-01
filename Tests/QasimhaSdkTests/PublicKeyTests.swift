@@ -1,6 +1,6 @@
 import Foundation
 import Testing
-@testable import QasimhaCheckout
+@testable import QasimhaSdk
 
 @Suite struct PublicKeyTests {
     @Test func liveKeysUseTheProductionHost() throws {

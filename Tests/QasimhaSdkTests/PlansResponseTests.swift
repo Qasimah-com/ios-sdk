@@ -1,6 +1,6 @@
 import Foundation
 import Testing
-@testable import QasimhaCheckout
+@testable import QasimhaSdk
 
 private func envelope(_ data: String, success: String = "true") -> Data {
     Data("{\"success\": \(success), \"code\": \"OK\", \"data\": \(data)}".utf8)
